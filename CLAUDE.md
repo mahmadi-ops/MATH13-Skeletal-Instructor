@@ -87,6 +87,16 @@ convention). Repo-specific facts:
   book's ids; the same file, with the completed-notes ids, is in
   MATH13-Instructor. It is live, the desk script toggles it by the key
   `exam-3`, and the desk panel does not list it.
+- `final-review-session.ptx` (page
+  `sec-exercises-final-review-session.html`, the last section of the
+  book, after Review Problems #4) embeds the instructor's final exam review
+  deck, `assets/final-review-slides.html`, in an iframe: twelve problems
+  with solutions in numerical order, a menu of the problems on the first
+  slide, no timers and no split into sessions. It is in
+  MATH13-Skeletal-Instructor only for now, at the instructor's request
+  (not in the student books); the desk script does not know it. The deck
+  is one self-contained file built outside this repository, so replace
+  the whole file rather than editing it here.
 - The dropped-midterm rule and the grade calculator that used to be the
   worksheet "Your Course Grade" here now live in the syllabus
   (`mahmadi-ops/MATH13-Syllabus-Fall2026`, subsection

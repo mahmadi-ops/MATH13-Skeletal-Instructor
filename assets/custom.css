@@ -167,7 +167,9 @@ body.a4 .diagcess-navigation-controls {
  * one the student actually cares about. Its own heading, the worksheet headings, and
  * every table-of-contents or navigation entry pointing into it show the
  * bare title. This mirrors the same treatment in the MATH 14 book
- * (assets/unnumbered-chapter.css there).
+ * (assets/unnumbered-chapter.css there). A plain section of the chapter
+ * (the Final Exam Review) takes an id that starts with "sec-exercises-",
+ * as in that book, and is covered by the same rule.
  *
  * PreTeXt has no source-level switch for an unnumbered chapter, so this
  * is display-only and applies to the web target; the PDF still numbers
@@ -188,6 +190,10 @@ section.worksheet[id^="worksheet-sample-past-exam-"] > .heading .heading-divison
 section.worksheet[id^="worksheet-exam-"] > .heading .type,
 section.worksheet[id^="worksheet-exam-"] > .heading .codenumber,
 section.worksheet[id^="worksheet-exam-"] > .heading .heading-divison-mark,
+section[id^="sec-exercises-"] > .heading .type,
+section[id^="sec-exercises-"] > .heading .codenumber,
+section[id^="sec-exercises-"] > .heading .heading-divison-mark,
+a[href^="sec-exercises-"] .codenumber,
 a[href^="section-exercises.html"] .codenumber,
 a[href^="worksheet-assignment-"] .codenumber,
 a[href^="worksheet-review-problems-"] .codenumber,
