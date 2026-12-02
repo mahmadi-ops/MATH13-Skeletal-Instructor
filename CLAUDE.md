@@ -92,7 +92,8 @@ convention). Repo-specific facts:
   book, after Review Problems #4) embeds the instructor's final exam review
   deck, `assets/final-review-slides.html`, in an iframe: twelve problems
   with solutions in numerical order, a menu of the problems on the first
-  slide, no timers and no split into sessions. It is in
+  slide, no timers and no split into sessions, and a Save as PDF button
+  that prints every slide, one to a page. It is in
   MATH13-Skeletal-Instructor only for now, at the instructor's request
   (not in the student books); the desk script does not know it. The deck
   is one self-contained file built outside this repository, so replace
