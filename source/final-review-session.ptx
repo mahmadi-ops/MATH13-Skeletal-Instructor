@@ -25,10 +25,13 @@
   m13-fullscreen-toggle to this page, as the other interactives do (see
   assets/custom.js), and the enlarged frame switches to slides by itself.
 
-  This repository only, for now, at the instructor's request: the student
-  book (M13-Skeletal-Notes) and the completed-notes books do not have this
-  section. It is not a Posting Desk item, and scripts/desk_action.py does
-  not know it.
+  Three books carry this section, identical apart from the book address in
+  the component="print" paragraph: MATH13-Skeletal-Instructor and
+  MATH13-Instructor, where it is live, and the student book
+  M13-Skeletal-Notes, where it was added unposted on Dec 2, 2026, at the
+  instructor's request; there `scripts/desk_action.py post-notes
+  final-review-session` posts it. Keep the three copies, and the three
+  copies of the deck, identical. The Posting Desk panel does not list it.
 
   The "sec-exercises-" id prefix lets assets/custom.css hide its number
   like the rest of the chapter. Included at the very end of exercises.ptx,

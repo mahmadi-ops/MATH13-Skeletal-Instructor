@@ -93,11 +93,13 @@ convention). Repo-specific facts:
   deck, `assets/final-review-slides.html`, in an iframe: twelve problems
   with solutions in numerical order, a menu of the problems on the first
   slide, no timers and no split into sessions, and a Save as PDF button
-  that prints every slide, one to a page. It is in
-  MATH13-Skeletal-Instructor only for now, at the instructor's request
-  (not in the student books); the desk script does not know it. The deck
-  is one self-contained file built outside this repository, so replace
-  the whole file rather than editing it here.
+  that prints every slide, one to a page. It is live here and in
+  MATH13-Instructor, and in the student book M13-Skeletal-Notes it was
+  added unposted (that book's desk script posts it by the key
+  `final-review-session`); the desk script here does not know it. Keep
+  the three copies identical apart from the book address in its print
+  paragraph. The deck is one self-contained file built outside these
+  repositories, so replace the whole file rather than editing it here.
 - The dropped-midterm rule and the grade calculator that used to be the
   worksheet "Your Course Grade" here now live in the syllabus
   (`mahmadi-ops/MATH13-Syllabus-Fall2026`, subsection
