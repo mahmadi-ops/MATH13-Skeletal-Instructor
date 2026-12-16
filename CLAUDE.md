@@ -238,40 +238,31 @@ Validate XML before building: `xmllint --noout source/<file>.ptx`
 (or `python3 -c "import xml.etree.ElementTree as ET; ET.parse('source/<file>.ptx')"`
 where xmllint is not installed).
 
-### The PDF button
+### The PDF buttons
 
-The navbar carries a **PDF** button linking to `math13-skeletal-notes.pdf`
-next to the HTML pages. Three pieces have to stay in step:
+The navbar carries the **Book PDF** and **Section PDF** buttons of the
+MATH 53 notes (Dec 2026; the same code is in every MATH 13 and MATH 14
+book, skeletal and completed, so keep the copies alike): the book button on
+every page and, on a section's pages (its subsections included), its
+outlined twin for that section's own PDF, which shows the section number on
+phones. The pieces:
 
-- `project.ptx` — the print target's `output-filename`.
-- `scripts/build-site.sh` — copies that file into `output/web/`.
-- `assets/custom.js` — `PDF_HREF`, the button it injects into the navbar.
-
-`scripts/build-site.sh` is what CI runs, so a plain `pretext build web`
-leaves the button pointing at a file that is not there. That is only a
-local-preview wrinkle; use the script when you want to check the button.
-
-### Section PDFs
-
-At the instructor's request (Dec 2026) every section of the notes can also
-be downloaded on its own, here and in the Winter 2027 student book
-(`mahmadi-ops/M13-W27-Skeletal-Notes`), which this mirrors; the Fall
-student book is unchanged.
-
-- The print and latex targets in `project.ptx` set `latex.preamble.late`
-  to a hook that starts every section on a new page, except the first
-  section of a chapter, which stays under the chapter heading.
-- `scripts/build-site.sh` then runs `scripts/split_section_pdfs.py`, which
-  cuts the book PDF at those page breaks into
-  `output/web/section-pdfs/<section id>.pdf` and writes
-  `section-pdfs/sections.json`, mapping every page of a section (its
-  subsections included) to its file. Only `sec-skel-*` sections get a file;
-  worksheets do not. It matches the PDF's bookmarks to the web table of
-  contents chapter by chapter, skips anything that does not line up with a
-  warning in the build log, and never fails the build.
-- `assets/custom.js` reads that map and puts a **Section PDF** button (an
-  outlined twin of the book button, showing the section number on phones)
-  before the navbar's PDF button, which is now labelled **Book PDF**.
+- `project.ptx` — the print target's `output-filename` (`math13-skeletal-notes.pdf`),
+  and `latex.preamble.late` on the print and latex targets: a hook that
+  starts every section on a new page, except the first section of a
+  chapter, which stays under the chapter heading.
+- `scripts/build-site.sh` — copies the PDF into `output/web/` and runs
+  `scripts/split_section_pdfs.py --new-pages`, which cuts it at those page
+  breaks into `output/web/section-pdfs/<section id>.pdf` and writes
+  `output/web/pdfs.json` (the book PDF, and every page name mapped to its
+  section's file). It matches the PDF's bookmarks to the web table of
+  contents chapter by chapter, skips with a warning anything that does not
+  line up, and never fails the build. The Exercises chapter's worksheets are
+  not sections and get no file, and `--skip sec-exercises-` passes over
+  its Final Exam Review section.
+- `assets/custom.js` and `assets/custom.css` — read `pdfs.json` and draw
+  the buttons. Without it (a plain `pretext build web`) there are none, so
+  use the script to check them.
 - The files follow the Posting Desk: an unposted section has no file and
   no button, and posting it brings both back on the next deploy.
 
